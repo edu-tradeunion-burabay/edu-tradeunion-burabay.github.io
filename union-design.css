@@ -427,3 +427,4 @@ body[data-page] > nav .union-quick a{font-weight:500;font-size:.875rem}
 @media(max-width:760px){body[data-page] > header .top{flex-wrap:wrap;gap:8px}body[data-page] > header .logo{width:46px;height:46px}body[data-page] > header .brand{font-size:1rem}body[data-page] > header .lang{flex-basis:100%;justify-content:flex-end}body[data-page] .union-complete>img{height:auto;aspect-ratio:1141/814}body[data-page] .union-complete{aspect-ratio:1141/814}}
 html[data-a11y-images='off'] body[data-page] .union-complete{display:none!important}
 html[data-a11y-size]:not([data-a11y-size='0']) body[data-page] > header .top{flex-wrap:wrap}
+

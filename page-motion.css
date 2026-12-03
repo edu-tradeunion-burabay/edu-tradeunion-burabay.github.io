@@ -1,7 +1,9 @@
-/* v33: gentle page entry and exit, including refresh and history restoration */
-@keyframes unionPageIn {from {opacity:.15;transform:translateY(9px)} to {opacity:1;transform:none}}
-@keyframes unionPageOut {from {opacity:1;transform:none} to {opacity:.12;transform:translateY(-5px)}}
-html:not([data-a11y-motion="off"]) body main {animation:unionPageIn .48s cubic-bezier(.2,.7,.2,1) both;}
-html:not([data-a11y-motion="off"]) body.union-exiting main {animation:unionPageOut .23s ease-in both;pointer-events:none;}
-@media(prefers-reduced-motion:reduce){html body main,html body.union-exiting main{animation:none!important;transform:none!important;opacity:1!important}}
-html[data-a11y-motion="off"] body main,html[data-a11y-motion="off"] body.union-exiting main{animation:none!important;transform:none!important;opacity:1!important}
+/* calm, finite motion; content is visible even without JavaScript */
+@keyframes unionPageIn{from{opacity:.45;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes unionPageOut{from{opacity:1}to{opacity:.25}}
+@keyframes premiumArrive{from{opacity:.55;translate:0 8px}to{opacity:1;translate:0 0}}
+html:not([data-a11y-motion=off]) body main{animation:unionPageIn .34s ease-out both}html:not([data-a11y-motion=off]) body.union-exiting main{animation:unionPageOut .15s ease-in both;pointer-events:none}
+html:not([data-a11y-motion=off]) .premium-arrive{animation:premiumArrive .38s ease-out}
+#pageProgress{position:fixed;inset:0 0 auto;height:3px;z-index:140;transform-origin:left;transform:scaleX(var(--progress,0));background:#c5a46a;pointer-events:none}
+@media(prefers-reduced-motion:reduce){html body main,html body.union-exiting main,html .premium-arrive{animation:none!important;opacity:1!important;transform:none!important;translate:none!important}}
+html[data-a11y-motion=off] body main,html[data-a11y-motion=off] .premium-arrive{animation:none!important;opacity:1!important;transform:none!important;translate:none!important}
