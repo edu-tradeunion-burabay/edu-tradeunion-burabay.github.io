@@ -52,7 +52,22 @@ function renderEvents(){
  const full=document.body.dataset.page==='events';root.replaceChildren(el('h2',full?tr.calendar:tr.upcoming));
  if(!Array.isArray(rows)){const msg=el('p',rows?.error?extra[lang].error:tr.loading);msg.setAttribute('role','status');root.append(msg);return;}
  const records=rows.filter(r=>r.event_date&&Number.isFinite(Date.parse(r.event_date))).map(r=>({row:r,date:new Date(r.event_date),day:eventDay(new Date(r.event_date))})).sort((a,b)=>a.date-b.date);
- function eventList(items,parent,empty){const list=el('div');list.className='calendar-events';if(!items.length){const msg=el('p',empty);msg.className='card muted';list.append(msg)}for(const e of items){const item=el('article');item.className='card event-item';item.dataset.recordId=e.row.id;const date=el('time',new Intl.DateTimeFormat(locale,{timeZone:eventZone,dateStyle:'long',timeStyle:'short'}).format(e.date));date.dateTime=e.date.toISOString();date.className='event-date';item.append(date,el('h3',loc(e.row,'title')));const place=loc(e.row,'location');if(place){const p=el('p','📍 '+place);p.className='muted';item.append(p)}add(item,photo(e.row.image_url));const desc=loc(e.row,'description');if(desc){const p=el('p',desc);p.className='livebody';item.append(p)}list.append(item)}parent.append(list)}
+ function eventList(items,parent,empty){
+  const list=el('div');list.className='calendar-events';
+  if(!items.length){const msg=el('p',empty);msg.className='card muted';list.append(msg)}
+  for(const e of items){
+   const item=el('article');item.className='card event-item';item.dataset.recordId=e.row.id;
+   const text=el('div');text.className='event-copy';
+   const date=el('time',new Intl.DateTimeFormat(locale,{timeZone:eventZone,dateStyle:'long',timeStyle:'short'}).format(e.date));date.dateTime=e.date.toISOString();date.className='event-date';
+   text.append(date,el('h3',loc(e.row,'title')));
+   const place=loc(e.row,'location');if(place){const p=el('p','📍 '+place);p.className='muted event-location';text.append(p)}
+   const desc=loc(e.row,'description');if(desc){const p=el('p',desc);p.className='livebody';text.append(p)}
+   item.append(text);
+   const image=photo(e.row.image_url);if(image){const media=el('div');media.className='event-media';image.alt=loc(e.row,'title')||image.alt;media.append(image);item.append(media);item.classList.add('event-with-media')}
+   list.append(item);
+  }
+  parent.append(list);
+ }
  const zone=el('p',tr.zone);zone.className='calendar-zone';root.append(zone);
  if(!full){eventList(records.filter(e=>e.date>=new Date()).slice(0,3),root,tr.noUpcoming);const a=el('a',tr.open+' →');a.href='events.html';a.className='calendar-open';root.append(a);return;}
  const layout=el('div');layout.className='calendar-layout';const panel=el('div');panel.className='card calendar-panel';const side=el('div');side.className='calendar-side';layout.append(panel,side);root.append(layout);
