@@ -14,3 +14,6 @@
  document.addEventListener('DOMContentLoaded',refresh);
  // Dynamic cards use the same restrained reveal, without hiding the content if JS fails.
 })();
+
+// Animate the footer emblem only when it first enters the viewport.
+(()=>{function init(){const logo=document.querySelector('footer .footer-logo');if(!logo||!('IntersectionObserver' in window))return;const io=new IntersectionObserver(entries=>{for(const e of entries){if(e.isIntersecting){if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&document.documentElement.dataset.a11yMotion!=='off')logo.classList.add('brand-logo-visible');io.disconnect()}}},{threshold:.2});io.observe(logo)}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init()})();
