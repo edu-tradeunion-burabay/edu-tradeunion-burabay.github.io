@@ -16,3 +16,27 @@ button,a.card,.pageBack,nav a,.btn{transition:background-color .2s ease,color .2
 button:active,a.card:active,.pageBack:active,.btn:active{transform:scale(.97)}
 @media(hover:hover){a.card:hover{transform:translateY(-3px);box-shadow:0 8px 20px #102b491a}}
 }
+
+/* v16: public directories */
+.directory-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}.directory-item{min-width:0;padding:0;overflow:hidden;display:flex;flex-direction:column}.directory-inner{padding:clamp(14px,2vw,24px);min-width:0}.directory-inner h3{margin:0 0 8px;color:#102b49}.directory-item>.livephoto{height:200px;max-height:240px;border-radius:0;object-fit:cover}.directory-placeholder{background:#e9eff5;color:#506c86;display:grid;place-items:center;height:120px;font-size:44px}.leadership-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}.leader-item{flex-direction:row;align-items:flex-start}.leader-item>.livephoto,.leader-item>.directory-placeholder{width:clamp(100px,30%,200px);height:220px;flex-shrink:0;object-fit:contain;background:#e9eff5}.directory-role{color:#806121;font-weight:700}.directory-details{margin:12px 0}.directory-details summary{cursor:pointer;font-weight:650;color:#173e64}.directory-details p{overflow-wrap:anywhere}.directory-inner>a{display:inline-block;margin-top:12px;color:#173e64;font-weight:600}@media(max-width:480px){.leader-item{flex-direction:column}.leader-item>.livephoto,.leader-item>.directory-placeholder{width:100%;height:200px}}
+
+/* v17: shared, sticky, viewport-wide navigation */
+body[data-page] > nav{position:sticky;top:0;z-index:100;flex-shrink:0;overflow:visible;background:#0d233c;box-shadow:0 3px 10px #102b4922}
+body[data-page] > header,body[data-page] > footer{flex-shrink:0}
+body[data-page] .wrap{width:100%;max-width:none!important;margin-inline:0!important;padding-inline:0!important;min-width:0}
+body[data-page] main{max-width:none!important;margin-inline:0!important;padding-inline:0!important;min-width:0}
+body[data-page] main>.wrap{flex:1}
+body[data-page] > nav .navhead{min-height:56px;padding:6px 0;flex-wrap:nowrap}
+body[data-page] > nav #mainNav{display:flex!important;visibility:hidden;opacity:0;pointer-events:none;transform:translateY(-8px);transition:opacity .2s ease,transform .2s ease,visibility .2s;flex-wrap:nowrap;position:absolute;top:100%;left:0;width:min(360px,100%);max-height:var(--menu-space,65vh);overflow-y:auto;overscroll-behavior:contain;padding:8px 12px!important;animation:none!important}
+body[data-page] > nav #mainNav.open{visibility:visible;opacity:1;pointer-events:auto;transform:translateY(0)}
+body[data-page] > nav #mainNav a{flex-shrink:0;min-height:44px}
+body[data-page] .scrollTop{z-index:110}
+body[data-page] .two{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+body[data-page] .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+body[data-page] .footer-grid{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+body[data-page] .section,body[data-page] .card,body[data-page] .footer-grid,body[data-page] .top{min-width:0;max-width:100%}
+body[data-page] .top>div:nth-child(2){flex:1 1 0!important;min-width:0}
+html{scroll-padding-top:64px}
+@media(max-width:900px){body[data-page] .two,body[data-page] .footer-grid{grid-template-columns:minmax(0,1fr)}body[data-page] .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){body[data-page] .grid{grid-template-columns:minmax(0,1fr)}body[data-page] .top .lang{flex-basis:100%;justify-content:flex-end}body[data-page] > nav #mainNav{width:100%}}
+@media(prefers-reduced-motion:reduce){body[data-page] > nav #mainNav{transition:none}body[data-page] main{animation:none!important;transition:none!important}}
