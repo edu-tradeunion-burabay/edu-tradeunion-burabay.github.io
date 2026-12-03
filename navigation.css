@@ -66,3 +66,12 @@ body[data-page] .scrollTop{bottom:max(16px,env(safe-area-inset-bottom));right:ma
 
 /* v19: district emblem and WhatsApp footer */
 .footer-contacts .footer-whatsapp{display:inline-block;color:#b9f0cb;text-decoration:none;overflow-wrap:anywhere}.footer-contacts .footer-whatsapp:hover,.footer-contacts .footer-whatsapp:focus-visible{text-decoration:underline;color:#e4ffed}.footer-bottom .small{overflow-wrap:anywhere;max-width:100%}
+
+/* v20: constrain content columns and make failed media visible. */
+body[data-page] main>.wrap{box-sizing:border-box;max-width:100%!important;width:100%;min-width:0}
+body[data-page] main .two>*,body[data-page] #news,body[data-page] #events{min-width:0;max-width:100%}
+body[data-page] .news-tools input{width:0;flex:1 1 0;min-width:0}
+body[data-page] .news-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));max-width:100%}
+.news-item .livephoto{width:100%;height:auto;aspect-ratio:16/9;max-height:300px;object-fit:cover}
+.photo-error{padding:18px;background:#e9eff5;color:#52697e;font-size:14px;text-align:center;overflow-wrap:anywhere}
+@media(max-width:600px){body[data-page] .news-tools input{width:100%;flex:1 1 100%}}
