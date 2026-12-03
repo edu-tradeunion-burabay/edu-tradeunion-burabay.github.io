@@ -3,7 +3,70 @@ function lockPanel(){ $('panel').hidden=true; $('logout').hidden=true; $('login'
 async function authorize(){lockPanel();const {data:{session},error}=await db.auth.getSession();if(error)throw error;if(!session){$('login').hidden=false;$('panel').hidden=true;$('logout').hidden=true;return}const verified=await db.auth.getUser();if(verified.error||!verified.data.user||verified.data.user.id!==session.user.id){await db.auth.signOut();throw Error('Сессия недействительна. Войдите снова.')}const r=await db.from('profiles').select('role').eq('id',verified.data.user.id).maybeSingle();if(r.error||r.data?.role!=='admin'){await db.auth.signOut();throw Error('Нет прав администратора'+(r.error?': '+r.error.message:''))}$('login').hidden=true;$('panel').hidden=false;$('logout').hidden=false;status('Вход выполнен: '+session.user.email);await selectTable('news')}
 $('login').onsubmit=async e=>{e.preventDefault();const b=e.submitter;b.disabled=true;try{const r=await db.auth.signInWithPassword({email:$('email').value,password:$('password').value});if(r.error)throw r.error;$('password').value='';await authorize()}catch(err){status(err.message)}finally{b.disabled=false}};$('logout').onclick=async()=>{await db.auth.signOut();location.reload()};
 for(const t of Object.keys(schema)){const b=el('button',names[t]);b.type='button';b.dataset.table=t;b.onclick=()=>selectTable(t);$('tabs').append(b)}
-async function selectTable(t){if(busy)return;table=t;const n=++epoch;$('heading').textContent=names[t];$('heroAdminHelp').hidden=t!=='banners';$('orgAdminHelp').hidden=t!=='organizations';$('orgAdminStats').textContent='';$('orgAdminSearch').value='';document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('active',b.dataset.table===t));edit();$('records').textContent='Загрузка…';let r;try{r=await readAdminRows(t)}catch(err){if(n===epoch)$('records').textContent='Ошибка загрузки: '+err.message;return}if(n!==epoch)return;if(r.error){$('records').textContent=r.error.message;return}$('records').replaceChildren();if(!r.data.length)$('records').textContent='Записей пока нет';let records=r.data;if(t==='organizations'){const sum=k=>r.data.reduce((n,x)=>n+(Number.isInteger(x[k])?x[k]:0),0);const known=k=>r.data.filter(x=>Number.isInteger(x[k])).length;const published=r.data.filter(x=>x.published);$('orgAdminStats').textContent='Всего записей: '+r.data.length+' · Опубликовано: '+published.length+' · Членов: '+sum('members_count')+' (данные по '+known('members_count')+' из '+r.data.length+') · Представителей: '+sum('representatives_count')+' (данные по '+known('representatives_count')+' из '+r.data.length+')';records.sort((a,b)=>String(a.name_ru||'').localeCompare(String(b.name_ru||''),'ru',{numeric:true}));}let shown=0;const next=el('button','Показать ещё');next.type='button';function appendBatch(){next.remove();for(const row of records.slice(shown,shown+30)){const d=el('div');d.className='item';d.append(el('strong',row.title_ru||row.name_ru||row.full_name_ru||row.key||row.image_url||'Без названия'),el('div',row.published?'Опубликовано':'Черновик'));if(t==='organizations')d.append(el('div','Членов: '+(row.members_count??'не указано')+' · Представителей: '+(row.representatives_count??'не указано')));const b=el('button','Редактировать');b.type='button';b.onclick=()=>{if(!busy)edit(row)};const del=el('button','Удалить');del.className='danger';del.type='button';del.onclick=async()=>{if(busy)return;if(!confirm('Удалить запись?'))return;const x=await db.from(t).delete().eq('id',row.id);status(x.error?x.error.message:'Запись удалена');if(table===t)await selectTable(t)};d.append(b,del);$('records').append(d)}shown+=30;if(shown<records.length)$('records').append(next)}next.onclick=appendBatch;if(t==='organizations')$('orgAdminSearch').oninput=()=>{if(table!==t||busy)return;const q=$('orgAdminSearch').value.trim().toLowerCase();records=r.data.filter(x=>[x.name_ru,x.name_kz,x.locality_ru,x.locality_kz].join(' ').toLowerCase().includes(q));shown=0;$('records').replaceChildren();if(!records.length)$('records').textContent='Ничего не найдено';appendBatch()};appendBatch()}
+async function selectTable(t){if(busy)return;table=t;const n=++epoch;$('heading').textContent=names[t];$('heroAdminHelp').hidden=t!=='banners';$('orgAdminHelp').hidden=t!=='organizations';$('orgAdminStats').textContent='';$('orgAdminSearch').value='';document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('active',b.dataset.table===t));edit();$('records').textContent='Загрузка…';let r;try{r=await readAdminRows(t)}catch(err){if(n===epoch)$('records').textContent='Ошибка загрузки: '+err.message;return}if(n!==epoch)return;if(r.error){$('records').textContent=r.error.message;return}if(t==='organizations'){renderOrganizationAdmin(r.data);return}$('records').replaceChildren();if(!r.data.length)$('records').textContent='Записей пока нет';let records=r.data;let shown=0;const next=el('button','Показать ещё');next.type='button';function appendBatch(){next.remove();for(const row of records.slice(shown,shown+30)){const d=el('div');d.className='item';d.append(el('strong',row.title_ru||row.name_ru||row.full_name_ru||row.key||row.image_url||'Без названия'),el('div',row.published?'Опубликовано':'Черновик'));const b=el('button','Редактировать');b.type='button';b.onclick=()=>{if(!busy)edit(row)};const del=el('button','Удалить');del.className='danger';del.type='button';del.onclick=async()=>{if(busy)return;if(!confirm('Удалить запись?'))return;const x=await db.from(t).delete().eq('id',row.id);status(x.error?x.error.message:'Запись удалена');if(table===t)await selectTable(t)};d.append(b,del);$('records').append(d)}shown+=30;if(shown<records.length)$('records').append(next)}next.onclick=appendBatch;appendBatch()}
+
+// Only the published flag is changed by quick actions; unsaved form fields stay untouched.
+function renderOrganizationAdmin(rows){
+  const list=$('records'), search=$('orgAdminSearch');
+  const byName=(a,b)=>String(a.name_ru||'').localeCompare(String(b.name_ru||''),'ru',{numeric:true});
+  rows.sort(byName);
+  let showPublished=false, draftLimit=30, publishedLimit=30;
+  function button(text,cls,action){const b=el('button',text);b.type='button';if(cls)b.className=cls;b.onclick=action;return b}
+  function matches(row,q){return [row.name_ru,row.name_kz,row.locality_ru,row.locality_kz,row.address].join(' ').toLowerCase().includes(q)}
+  async function changePublication(targets,published){
+    if(busy||table!=='organizations'||!targets.length)return;
+    setBusy(true);let changed=0, failed=0, error='';
+    status(published?'Публикация…':'Снятие с публикации…');
+    try{
+      for(let i=0;i<targets.length;i+=50){
+        const batch=targets.slice(i,i+50);
+        const r=await db.from('organizations').update({published}).in('id',batch.map(x=>x.id)).select('id,published');
+        if(r.error)throw r.error;
+        const confirmed=new Set((r.data||[]).filter(x=>x.published===published).map(x=>x.id));
+        for(const row of batch){if(!confirmed.has(row.id)){failed++;continue}row.published=published;changed++;if(editing===row.id)$('published').checked=published;}
+      }
+    }catch(e){error=e.message||String(e)}finally{
+      setBusy(false);render();
+      const action=published?'Опубликовано':'Снято с публикации';
+      status(action+': '+changed+(error||failed?' · Не подтверждено: '+(targets.length-changed)+(error?' · '+error:'')+' · Проверьте права доступа или обновите список.':'') );
+    }
+  }
+  async function remove(row){
+    if(busy||!confirm('Удалить организацию «'+(row.name_ru||'')+'»?'))return;
+    setBusy(true);try{const r=await db.from('organizations').delete().eq('id',row.id).select('id');if(r.error)throw r.error;if(!(r.data||[]).some(x=>x.id===row.id))throw Error('Удаление не подтверждено');rows.splice(rows.indexOf(row),1);status('Запись удалена');}
+    catch(e){status('Не удалось удалить: '+e.message)}finally{setBusy(false);if(editing===row.id&&!rows.includes(row))edit();render()}
+  }
+  function card(row){
+    const d=el('div');d.className='org-admin-row'+(row.published?' is-published':'');
+    const info=el('div');info.className='org-admin-info';info.append(el('strong',row.name_ru||row.name_kz||'Без названия'));
+    if(!row.published){const meta=el('small',[row.locality_ru,'Членов: '+(row.members_count??'не указано'),'Представителей: '+(row.representatives_count??'не указано')].filter(Boolean).join(' · '));info.append(meta)}
+    const actions=el('div');actions.className='org-admin-actions';
+    actions.append(button(row.published?'Снять':'Опубликовать',row.published?'org-secondary':'org-publish',()=>changePublication([row],!row.published)),button('Редактировать','org-secondary',()=>{if(!busy)edit(row)}),button('Удалить','danger',()=>remove(row)));
+    d.append(info,actions);return d;
+  }
+  function render(){
+    const drafts=rows.filter(x=>!x.published), published=rows.filter(x=>x.published);
+    const sum=k=>rows.reduce((n,x)=>n+(Number.isInteger(x[k])?x[k]:0),0),known=k=>rows.filter(x=>Number.isInteger(x[k])).length;
+    $('orgAdminStats').textContent='Всего: '+rows.length+' · Черновики: '+drafts.length+' · Опубликовано: '+published.length+' · Членов: '+sum('members_count')+' (данные по '+known('members_count')+') · Представителей: '+sum('representatives_count')+' (данные по '+known('representatives_count')+')';
+    const q=search.value.trim().toLowerCase(), visibleDrafts=drafts.filter(x=>matches(x,q)), visiblePublished=published.filter(x=>matches(x,q));
+    list.replaceChildren();
+    const bar=el('div');bar.className='org-admin-toolbar';bar.append(el('strong','Черновики · '+visibleDrafts.length));
+    if(visibleDrafts.length)bar.append(button('Опубликовать все ('+visibleDrafts.length+')','org-publish',()=>{if(confirm('Опубликовать '+visibleDrafts.length+' '+(q?'найденных':'всех')+' черновиков? Подтвердите, что принадлежность организаций к профсоюзу и их данные проверены.'))changePublication(visibleDrafts,true)}));
+    list.append(bar);
+    for(const row of visibleDrafts.slice(0,draftLimit))list.append(card(row));
+    if(!visibleDrafts.length)list.append(el('p',q?'Черновики не найдены.':'Все записи опубликованы.'));
+    if(visibleDrafts.length>draftLimit)list.append(button('Показать ещё черновики','org-secondary',()=>{draftLimit+=30;render()}));
+    const details=el('details');details.className='org-admin-published';details.open=showPublished||!!q;
+    details.ontoggle=()=>{if(!search.value.trim())showPublished=details.open};
+    details.append(el('summary','Опубликованные · '+visiblePublished.length));
+    for(const row of visiblePublished.slice(0,publishedLimit))details.append(card(row));
+    if(!visiblePublished.length)details.append(el('p','Нет опубликованных записей.'));
+    if(visiblePublished.length>publishedLimit)details.append(button('Показать ещё','org-secondary',()=>{publishedLimit+=30;showPublished=true;render()}));
+    list.append(details);
+  }
+  search.oninput=()=>{if(table==='organizations'&&!busy){draftLimit=30;publishedLimit=30;render()}};
+  render();
+}
 function setBusy(value){busy=value;document.querySelectorAll('#panel button,#editor input,#editor textarea,#editor select,#orgAdminSearch,#logout').forEach(e=>e.disabled=value)}
 const mediaTypes={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','application/pdf':'pdf'};
 function clearMedia(){for(const m of mediaFields.values())if(m.previewUrl)URL.revokeObjectURL(m.previewUrl);mediaFields.clear()}
