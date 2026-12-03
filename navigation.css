@@ -63,3 +63,6 @@ body[data-page] .footer-grid{gap:clamp(20px,3vw,42px)}.footer-grid h2{margin-bot
 .contact-jump{display:flex;flex-direction:column;gap:8px;align-items:flex-start}.contact-jump:hover{border-color:#b28b42}
 body[data-page] .scrollTop{bottom:max(16px,env(safe-area-inset-bottom));right:max(16px,env(safe-area-inset-right))}
 @media(max-width:480px){body[data-page] > header .top{padding-block:12px;gap:10px}.page-toolbar{gap:10px;padding-bottom:12px}.breadcrumb{flex-basis:100%}.footer-identity{align-items:flex-start}.footer-grid{gap:22px}.news-tools input{width:100%}.news-inner{padding:16px}.history-timeline{padding-left:20px}.scrollTop{right:12px;bottom:12px}}
+
+/* v19: district emblem and WhatsApp footer */
+.footer-contacts .footer-whatsapp{display:inline-block;color:#b9f0cb;text-decoration:none;overflow-wrap:anywhere}.footer-contacts .footer-whatsapp:hover,.footer-contacts .footer-whatsapp:focus-visible{text-decoration:underline;color:#e4ffed}.footer-bottom .small{overflow-wrap:anywhere;max-width:100%}
