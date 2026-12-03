@@ -127,3 +127,5 @@ html[data-a11y-images='off'] .organization-panel.organization-with-media,html[da
 
 /* v44 */
 .load-more{display:block;grid-column:1/-1;justify-self:center;margin:12px auto;padding:10px 22px;background:white;color:#173e64;border:1px solid #b9c6d3;border-radius:7px;font:inherit;cursor:pointer}.load-more:hover{background:#edf3f9}.livebody a{color:#174d80;text-decoration:underline;text-underline-offset:3px}
+
+.organization-tools select{font:inherit;color:inherit;background:var(--surface,#fff);border:1px solid #b6c5d6;border-radius:8px;padding:10px;max-width:100%;min-width:0}.organization-copy p{margin:0 0 8px}.organization-tools{flex-wrap:wrap}
