@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://edu-tradeunion-burabay.github.io/sitemap.xml
