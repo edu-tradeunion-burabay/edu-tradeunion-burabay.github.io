@@ -409,3 +409,21 @@ html[data-a11y-size]:not([data-a11y-size='0']) .union-quick{display:none}
 html[data-a11y-images='off'] .union-collage{display:none}
 html[data-a11y-images='off'] .union-hero{grid-template-columns:minmax(0,1fr)}
 @media(prefers-reduced-motion:reduce){.union-actions a{transition:none;transform:none!important}}
+
+/* v34: restrained compact masthead, intact hero composition */
+body[data-page] > header .top{padding:8px clamp(12px,2vw,28px)!important;gap:12px;flex-wrap:nowrap;min-height:0}
+body[data-page] > header .logo{width:54px;height:54px;padding:3px;border:0;border-radius:0;box-shadow:none}
+body[data-page] > header .brand{font-size:1.125rem;line-height:1.3;font-weight:600;letter-spacing:0;max-width:740px}
+body[data-page] > header .small{font-size:.6875rem;line-height:1.35;font-weight:500;letter-spacing:.025em;margin-bottom:3px;color:#53677d}
+body[data-page] > header .lang{flex:0 0 auto;gap:5px;margin-left:auto;align-items:center;flex-wrap:wrap}
+body[data-page] > header .lang button{min-height:34px;min-width:34px;padding:5px 9px;font-size:12px;border-radius:6px;font-weight:600}
+body[data-page] > header .lang button.a11y-toggle,body[data-page] > header .lang button.global-search-toggle{width:34px;min-width:34px;height:34px;padding:4px!important}
+body[data-page] .union-hero{border-radius:0;margin-top:0;border:0;box-shadow:none;align-items:stretch}
+body[data-page] .union-complete{display:flex;align-items:center;justify-content:center;min-height:0;background:#dce9f3;aspect-ratio:auto;padding:0;gap:0}
+body[data-page] .union-complete>img{width:100%;height:100%;object-fit:contain;display:block;max-height:none;min-height:0}
+body[data-page] > nav #mainNav{background:#fff;align-items:stretch;justify-content:flex-start;gap:0;flex-direction:column}
+body[data-page] > nav .navhead{min-height:46px}
+body[data-page] > nav .union-quick a{font-weight:500;font-size:.875rem}
+@media(max-width:760px){body[data-page] > header .top{flex-wrap:wrap;gap:8px}body[data-page] > header .logo{width:46px;height:46px}body[data-page] > header .brand{font-size:1rem}body[data-page] > header .lang{flex-basis:100%;justify-content:flex-end}body[data-page] .union-complete>img{height:auto;aspect-ratio:1141/814}body[data-page] .union-complete{aspect-ratio:1141/814}}
+html[data-a11y-images='off'] body[data-page] .union-complete{display:none!important}
+html[data-a11y-size]:not([data-a11y-size='0']) body[data-page] > header .top{flex-wrap:wrap}
