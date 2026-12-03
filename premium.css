@@ -129,3 +129,13 @@ html[data-a11y-images='off'] .organization-panel.organization-with-media,html[da
 .load-more{display:block;grid-column:1/-1;justify-self:center;margin:12px auto;padding:10px 22px;background:white;color:#173e64;border:1px solid #b9c6d3;border-radius:7px;font:inherit;cursor:pointer}.load-more:hover{background:#edf3f9}.livebody a{color:#174d80;text-decoration:underline;text-underline-offset:3px}
 
 .organization-tools select{font:inherit;color:inherit;background:var(--surface,#fff);border:1px solid #b6c5d6;border-radius:8px;padding:10px;max-width:100%;min-width:0}.organization-copy p{margin:0 0 8px}.organization-tools{flex-wrap:wrap}
+
+/* v54 — compact, accessible hero statistics */
+body[data-page=home] .hero-statistics{gap:10px;margin-top:26px;padding-top:20px;border-top:1px solid #ffffff30;align-items:stretch}
+body[data-page=home] .hero-statistics a{position:relative;justify-content:center;gap:7px;padding:17px 8px 15px;border:1px solid #e4c58a38;border-radius:12px;background:linear-gradient(145deg,#ffffff0d,#ffffff04);color:#e4c58a;min-width:0;transition:background .2s,border-color .2s}
+body[data-page=home] .hero-statistics a:hover,body[data-page=home] .hero-statistics a:focus-visible{background:#ffffff15;border-color:#e4c58a;outline-offset:3px}
+body[data-page=home] .hero-statistics .stat-icon{width:25px;height:25px;flex-shrink:0;color:#e4c58a}
+body[data-page=home] .hero-statistics b{font-size:clamp(24px,2.6vw,43px);font-weight:750;letter-spacing:-.035em;font-variant-numeric:tabular-nums;white-space:nowrap;color:#f1d496;line-height:1.15}
+body[data-page=home] .hero-statistics span{font-size:clamp(11px,1vw,14px);line-height:1.4;color:#e0e9f4;max-width:100%;font-weight:500}
+@media(max-width:480px){body[data-page=home] .hero-statistics{gap:6px;margin-top:22px;padding-top:15px}body[data-page=home] .hero-statistics a{padding:13px 4px;gap:6px;border-radius:9px}body[data-page=home] .hero-statistics .stat-icon{width:21px;height:21px}body[data-page=home] .hero-statistics b{font-size:clamp(20px,6vw,30px)}body[data-page=home] .hero-statistics span{font-size:11px}}
+@media(prefers-reduced-motion:reduce){body[data-page=home] .hero-statistics a{transition:none}}

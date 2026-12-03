@@ -1,7 +1,7 @@
 (()=>{
  const b=document.getElementById('menuToggle'),n=document.getElementById('mainNav'),up=document.getElementById('scrollTop'),back=document.getElementById('pageBack');
  // One authoritative navigation vocabulary for every page and language.
- const vocabulary={home:['Главная','Басты бет'],about:['О профсоюзе','Кәсіподақ туралы'],history:['История профсоюза','Кәсіподақ тарихы'],news:['Новости','Жаңалықтар'],docs:['Документы','Құжаттар'],help:['Правовая помощь','Құқықтық көмек'],events:['Мероприятия','Іс-шаралар'],gallery:['Фотогалерея','Фотогалерея'],leadership:['Руководство','Басшылық'],organizations:['Первичные организации','Бастапқы ұйымдар'],membership:['Участники','Мүшелер'],membershipTitle:['Участники профсоюза','Кәсіподақ мүшелері'],contacts:['Контакты','Байланыс']};
+ const vocabulary={home:['Главная','Басты бет'],about:['О профсоюзе','Кәсіподақ туралы'],history:['История профсоюза','Кәсіподақ тарихы'],news:['Новости','Жаңалықтар'],docs:['Документы','Құжаттар'],help:['Правовая помощь','Құқықтық көмек'],events:['Мероприятия','Іс-шаралар'],gallery:['Фотогалерея','Фотогалерея'],leadership:['Руководство','Басшылық'],organizations:['Первичные организации','Бастапқы ұйымдар'],membership:['Члены','Мүшелер'],membershipTitle:['Члены профсоюза','Кәсіподақ мүшелері'],contacts:['Контакты','Байланыс']};
  if(typeof strings!=='undefined')for(const [key,value] of Object.entries(vocabulary)){strings.ru[key]=value[0];strings.kk[key]=value[1]}
  function labels(){const kk=document.documentElement.lang==='kk',i=kk?1:0;
   for(const a of document.querySelectorAll('[data-nav-label],[data-t]')){const key=a.dataset.navLabel||a.dataset.t;if(vocabulary[key])a.textContent=vocabulary[key][i]}
