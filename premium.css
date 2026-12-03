@@ -84,3 +84,22 @@ html[data-a11y-images='off'] body[data-page] .calendar-events .event-with-media{
 html[data-a11y-images='off'] body[data-page] .event-media{display:none!important}
 html[data-a11y-size]:not([data-a11y-size='0']) body[data-page] .calendar-events .event-with-media{grid-template-columns:minmax(0,1fr)}
 html[data-a11y-size]:not([data-a11y-size='0']) body[data-page] .event-media{justify-content:flex-start}
+
+/* v40: compact editorial rows, intact photos, all text before media */
+body[data-page] main .directory-grid,body[data-page] main .news-grid,body[data-page=home] main .news-grid:has(>.news-item:only-child){display:grid;grid-template-columns:minmax(0,1fr);gap:12px;container-type:inline-size;min-width:0}
+body[data-page=home] main .news-grid:has(>.news-item:nth-child(2))>.news-item:first-child{grid-column:auto}
+body[data-page] main .compact-card{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start;padding:clamp(12px,1.2vw,20px);min-width:0;overflow:hidden}
+body[data-page] main .compact-with-media{grid-template-columns:minmax(0,1fr) minmax(0,clamp(140px,25%,280px));align-items:center}
+body[data-page] main .compact-card .directory-inner,body[data-page] main .compact-card .news-inner{padding:0;display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-width:0;overflow-wrap:anywhere}
+body[data-page] main .compact-card h3,body[data-page] main .compact-card p,body[data-page] main .compact-card .directory-details{margin:0;line-height:1.5}
+body[data-page] main .compact-card .directory-details p{margin-top:8px}
+body[data-page] main .compact-card .directory-inner>a{margin-top:3px}
+body[data-page] main .compact-card .compact-media{min-width:0;width:100%;display:flex;justify-content:flex-end;align-items:center}
+body[data-page] main .compact-card .compact-media img,body[data-page=home] main .news-grid:has(>.news-item:nth-child(2))>.news-item:first-child .compact-media img,body[data-page=home] main .news-item:only-child .compact-media img{display:block;width:auto;height:auto;max-width:min(100%,280px);max-height:180px;aspect-ratio:auto;object-fit:contain;background:transparent;border-radius:8px;margin:0}
+body[data-page] main .leader-item .compact-media img{max-height:180px;max-width:min(100%,160px)}
+body[data-page] main .compact-media .photo-error{width:100%;padding:10px;border-radius:8px}
+@container(max-width:490px){body[data-page] main .compact-with-media{grid-template-columns:minmax(0,1fr)}body[data-page] main .compact-card .compact-media{justify-content:flex-start}}
+@media(max-width:520px){body[data-page] main .compact-with-media{grid-template-columns:minmax(0,1fr)}body[data-page] main .compact-card .compact-media{justify-content:flex-start}}
+html[data-a11y-images='off'] body[data-page] main .compact-with-media,html[data-a11y-size]:not([data-a11y-size='0']) body[data-page] main .compact-with-media{grid-template-columns:minmax(0,1fr)}
+html[data-a11y-images='off'] body[data-page] main .compact-media{display:none!important}
+html[data-a11y-size]:not([data-a11y-size='0']) body[data-page] main .compact-card .compact-media{justify-content:flex-start}
