@@ -37,15 +37,38 @@ function directoryCard(r,lead,tr){
  if(!lead)add(inner,link(r.website,tr.website));if(r.source)add(inner,link(r.source,lang==='kk'?'Дереккөз':'Первоисточник'));
  item.append(inner);const image=photo(lead?r.photo_url:r.image_url);if(image)image.alt=name;compactMedia(item,image);return item;
 }
+// v43 — compact, accessible accordion for the primary organizations.
+let organizationOpenId=null;
+function organizationRow(r,tr,index){
+ const item=el('article');item.className='organization-row';if(r.id!=null)item.dataset.recordId=String(r.id);
+ const details=el('details');details.className='organization-disclosure';details.name='primary-organizations';
+ const summary=el('summary');summary.className='organization-summary';
+ const number=el('span',String(index+1).padStart(2,'0'));number.className='organization-number';number.setAttribute('aria-hidden','true');
+ const name=loc(r,'name')||(lang==='kk'?'Атауы көрсетілмеген':'Название не указано');
+ const title=el('span',name);title.className='organization-name';
+ const chevron=el('span');chevron.className='organization-chevron';chevron.setAttribute('aria-hidden','true');
+ summary.append(number,title,chevron);details.append(summary);
+ let built=false;
+ function buildContent(){if(built)return;built=true;
+  const panel=el('div');panel.className='organization-panel';const copy=el('div');copy.className='organization-copy';
+  const text=loc(r,'description');const site=link(r.website,tr.website);const image=photo(r.image_url);
+  if(text){const p=el('p',text);p.className='livebody';copy.append(p)}
+  if(site){site.className='organization-site';copy.append(site)}
+  if(!text&&!site){const note=el('p',lang==='kk'?'Қосымша ақпарат әзірге жарияланбаған.':'Дополнительная информация пока не опубликована.');note.className='muted';copy.append(note)}
+  panel.append(copy);if(image){image.alt=name;const media=el('div');media.className='organization-media';media.append(image);panel.append(media);panel.classList.add('organization-with-media')}details.append(panel);
+ }
+ details.addEventListener('toggle',()=>{if(details.open){buildContent();for(const other of item.parentElement?.querySelectorAll('.organization-disclosure[open]')||[]){if(other!==details)other.open=false}organizationOpenId=String(r.id??'')}else if(organizationOpenId===String(r.id??''))organizationOpenId=null;});
+ if(organizationOpenId!==null&&organizationOpenId===String(r.id??'')){buildContent();details.open=true}
+ item.append(details);return item;
+}
 function renderDirectory(t){
  const p=document.getElementById(t);if(!p)return;const tr=directoryText[lang],lead=t==='leadership';
  p.replaceChildren(el('h2',tr[t]));const intro=el('p',lead?tr.leadIntro:tr.orgIntro);intro.className='muted';p.append(intro);
  const rows=cache[t];
- if(!Array.isArray(rows)||!rows.length){const msg=el('p',rows?.error?extra[lang].error:tr.pending);msg.className='card muted';p.append(msg)}else{
- const grid=el('div');grid.className=lead?'directory-grid leadership-grid':'directory-grid';let count=null;
- if(!lead){const tools=el('div');tools.className='news-tools';const input=el('input');input.type='search';input.className='search';input.placeholder=tr.search;input.setAttribute('aria-label',tr.search);input.value=directoryQuery[t];count=el('span');count.className='news-count';count.setAttribute('aria-live','polite');tools.append(input,count);p.append(tools);input.addEventListener('input',()=>{directoryQuery[t]=input.value;update()})}p.append(grid);
- function update(){grid.replaceChildren();const q=directoryQuery[t].trim().toLocaleLowerCase();const matches=rows.filter(r=>[r.name_ru,r.name_kz,r.description_ru,r.description_kz,r.full_name_ru,r.full_name_kz].filter(Boolean).join(' ').toLocaleLowerCase().includes(q));if(count)count.textContent=tr.count+': '+matches.length;if(!matches.length){grid.append(el('p',tr.empty));return}for(const r of matches)grid.append(directoryCard(r,lead,tr))}update();
- }
+ if(!Array.isArray(rows)||!rows.length){const msg=el('p',rows?.error?extra[lang].error:tr.pending);msg.className='card muted';p.append(msg);return}
+ const grid=el('div');grid.className=lead?'directory-grid leadership-grid':'organization-list';let count=null;
+ if(!lead){const tools=el('div');tools.className='news-tools organization-tools';const input=el('input');input.type='search';input.className='search';input.placeholder=tr.search;input.setAttribute('aria-label',tr.search);input.value=directoryQuery[t];count=el('span');count.className='news-count';count.setAttribute('aria-live','polite');tools.append(input,count);p.append(tools);input.addEventListener('input',()=>{directoryQuery[t]=input.value;organizationOpenId=null;update()})}p.append(grid);
+ function update(){grid.replaceChildren();const q=directoryQuery[t].trim().toLocaleLowerCase();const matches=rows.filter(r=>[r.name_ru,r.name_kz,r.description_ru,r.description_kz,r.full_name_ru,r.full_name_kz].filter(Boolean).join(' ').toLocaleLowerCase().includes(q));if(!lead){const collator=new Intl.Collator(lang==='kk'?'kk-KZ':'ru-RU',{numeric:true,sensitivity:'base'});matches.sort((a,b)=>collator.compare(loc(a,'name'),loc(b,'name')))}if(count)count.textContent=tr.count+': '+matches.length;if(!matches.length){grid.append(el('p',tr.empty));return}matches.forEach((r,i)=>grid.append(lead?directoryCard(r,true,tr):organizationRow(r,tr,i)))}update();
 }
 // v22 — calendar, dates displayed in the time zone of Burabay.
 const eventZone='Asia/Almaty';
