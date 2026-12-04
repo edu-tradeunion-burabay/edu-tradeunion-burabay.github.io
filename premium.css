@@ -139,3 +139,5 @@ body[data-page=home] .hero-statistics b{font-size:clamp(24px,2.6vw,43px);font-we
 body[data-page=home] .hero-statistics span{font-size:clamp(11px,1vw,14px);line-height:1.4;color:#e0e9f4;max-width:100%;font-weight:500}
 @media(max-width:480px){body[data-page=home] .hero-statistics{gap:6px;margin-top:22px;padding-top:15px}body[data-page=home] .hero-statistics a{padding:13px 4px;gap:6px;border-radius:9px}body[data-page=home] .hero-statistics .stat-icon{width:21px;height:21px}body[data-page=home] .hero-statistics b{font-size:clamp(20px,6vw,30px)}body[data-page=home] .hero-statistics span{font-size:11px}}
 @media(prefers-reduced-motion:reduce){body[data-page=home] .hero-statistics a{transition:none}}
+
+.footer-extra{display:grid;gap:8px;margin-top:12px;font-size:.875rem}.footer-extra a{color:#dbe8f5;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}.footer-extra a:hover,.footer-extra a:focus-visible{color:#e7ca91}
